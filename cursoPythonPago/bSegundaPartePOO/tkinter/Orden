@@ -1,0 +1,21 @@
+Paso 1: Estructura básica del proyecto
+    Tarea: Crea 3 archivos con las siguientes clases básicas
+        -conexion.py → Clase DAO (vacía por ahora)
+        -ventana.py → Clase Ventana (hereda de tk.Frame)
+        -master.py → Clase principal (crea la instancia de Tk)
+
+Paso 2: Conexión a la base de datos
+    Tarea: Implementa el método __init__ en DAO para conectarse a MySQL.
+Usa estos parámetros (ajusta según tu configuración):
+    -Host: localhost
+    -Database: crud_poo_python
+    -User: tu_usuario
+    -Password: tu_contraseña
+    Tarea: implementa el metodo __str__
+    Tarea: implementa los metodos crud
+
+Paso 3: Interfaz gráfica básica
+    Tarea: En ventana.py, divide la ventana en 3 secciones usando Frames:
+        -Frame izquierdo: Botones CRUD.
+        -Frame central: Formulario para datos.
+        -Frame derecho: Grid (Treeview) para mostrar registros.

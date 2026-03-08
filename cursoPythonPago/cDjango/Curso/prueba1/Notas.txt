@@ -1,0 +1,49 @@
+########################### Creando nuestras Maquinas Virtuales ###########################
+0.-Crear la carpeta y entrar en ella. -> Curso
+1.-Crear maquina Virtual
+    python -m venv prueba1
+
+2.-Entrar a la subcarpeta Scripts
+    activate
+Regreso a mi carpeta padre (Curso)
+
+3.-Instalar Django
+    pip install django
+4.-Nota siempre estar en el entorno virtual activo
+5.-Regresar a la carpeta Raiz del proyecto
+6.-Verificar Paquetes de nuestro Entorno Virtual
+    pip freeze --local
+
+##########################################################################################
+
+########################### Creando un proyecto Web ###########################
+En la carpeta Curso:
+1.-django-admin startproject proyecto1
+2.-Verificar si esta corriendo->
+3.-voy a la carpeta ->
+    cd proyecto1
+4.-Ejecuto:
+    python manage.py runserver
+
+###############################################################################
+
+
+Resumido por mi:
+1. Creo la carpeta donde se va a alojar todo, por ejemplo: crud
+2. Accedo a la carpeta, para ello, en la terminal, hago un:
+    -cd crud
+3. Ahora creo la maquina virtual:
+    -python -m venv crud_virtual
+4. Para activar, he de hacer:
+    -cd crud_virtual
+    -cd scripts
+    -activate
+5. Instalo django en la carpeta principal, para ello:
+    -cd ..
+    -cd ..
+    -pip install django
+6. Por ultimo, creo el proyecto/la carpeta del proyecto
+    -django-admin startproject crud_clientes
+
+
+ctrl + c --> Para salir

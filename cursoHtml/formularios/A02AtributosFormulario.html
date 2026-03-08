@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <section>
+        <form name="miformulario" id="miformulario" method="get" autocomplete="off">
+
+
+            Email:&nbsp;<input type="email" name="email" id="email" required multiple><br><br>
+
+            Texto:&nbsp;<input type="text" name="text" id="text" autofocus><br><br>
+            
+            Buscar:&nbsp; <input type="search" name="Buscar" id="Buscar" required><br><br>
+
+            Url:&nbsp; <input type="url" name="Url" id="Url"required><br><br>
+
+            Edad:&nbsp; <input type="number" name="Edad" id="Edad" min="0" max="100" step="3" placeholder="multiplo de 3"><br><br>
+
+            Fecha:&nbsp; <input type="date" name="Fecha" id="Fecha"><br><br>
+
+            C.Postal:&nbsp; <input pattern="[0-9]{5}" name="C.postal" id="Cpostal" placeholder="5 digitos"> <br><br>
+            
+            <input type="submit" value="Enviar">
+    
+        </form>
+    </section>
+
+    <img src="../Ejerc1-html+css/imagenes/1.jpg" width="200" height="200">
+    <br>
+    Nombre:&nbsp; <input type="text" name="Nombre" id="Nombre"form="miformulario">
+    
+</body>
+</html>

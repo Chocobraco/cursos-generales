@@ -1,0 +1,416 @@
+pwd: me dice desde donde estoy ejecutando el comando
+cd /var: cambiar de directorio /var
+cd: me lleva al usuario con todos los permisos
+ls: listar el contenido del directorio
+	ls -l: lista de forma detallada
+	ls -lh: lista de forma detallada y agradable 
+	ls -lhS: lista según el tamaño del fichero (descendente)
+	ls -lhSr: lista según el tamaño de menor a mayor
+	ls -lr: ordena de z-a
+	ls -lt: ordena los ficheros según la modificación de los mismos
+history: muestra el historial de comandos utilizados. 
+	~/.bash_history
+
+
+VISUALIZAR TEXTO
+echo: muestra el texto que recibe
+	echo -e: interpreta los caracteres especiales después de \
+
+COMANDOS DEL BAHS
+type 'comando': type cd: muestra información del comando
+which 'comando': which ls: muestra donde está en comando
+man: ayuda de comandos
+uname: muestra información sobre el SO
+	uname -a: muestra toda la información
+set: muestra o modifica configuración de nuestro entorno
+	set -o opción: activa
+	set +o opción: desactiva
+export: crea o modifica variables de entorno
+unset: elimina una variable del entorno
+env: sin parámetros muestra las variables de entorno.
+
+COMANDOS PARA EL MANEJO DE TEXTO
+echo: para mostrar una frase
+cat: puede concatenar ficheros de texto. Se suele usar para mostrar su contenido por pantalla.
+	-n: muestra el numero de linea
+less: mejor para ficheros con muchas líneas de texto
+	para obtener ayuda dentro del comando les pulso la tecla H
+head: me muestra las 10 primeras líneas del fichero
+	-n5 (5=numero de líneas que quiero)
+tail: me muestra las 10 ultimas líneas del fichero
+	-7 (7=numero de líneas que quiero)
+
+COMANDOS PARA FILTRAR PARTES DE UN TEXTO
+cut: muestra sólo una parte de cada linea. hace un corte vertical.
+	-c1-10: me muestra desde el primer carácter al 10
+	-c1-3,10-15,25: muestra desde el 3 al 10, desde el 10 a 15 y además, el carácter 25
+	-d
+cut utiliza por defecto el tabulador para separar entre campos de una linea
+sort: muestra de forma ordenada (a-z)
+	-r: muestra de forma ordenada inversa (z-a)
+	-n: ordena de forma numérica
+uniq: igual que sort pero elimina repetidos y juntos
+	-i: elimina diferencia entre mayúsculas y minúsculas
+	-d:
+	-c: cuenta el numero de los repetidos
+wc: cuenta las líneas, palabras y caracteres
+	-l: solo líneas
+	-w: solo palabras
+	-c: solo caracteres
+rev: da la vuelta al texto que le pasamos. convierte los últimos elementos en los primeros
+tr: remplaza o elimina caracteres. Asocia uno a uno
+	tr a e: cambia: casa por cese
+	tr ac en: remplaza a por e y c por n
+	tr [:digit:] X: remplaza los números por X
+	tr [:alpha] X: remplaza las letras por x
+	tr [:space:] -: remplaza los espacios por -
+	tr -d a: elimina las a
+	tr -s l: elimina l repetidas
+nl: muestra contrenido de un ficheor de texto añadiendo el numeor de linea.
+	-b a: cuenta las líneas en blanco
+od: muestra un ficheor en formato numerico octal.
+Split: divide un ficheor en varios según unos limites.(hay que pasarle el nombre del nuevo fichero)
+	-b tamaño lo divide hasta llegar a un tamaño
+	-C=tamaño hasta llegar a un tamaño sin partir líneas
+	-l líneas: lo divide hasta llegar al numeor de líneas indicado
+paste: concatena linea a linea la información de dos ficheors, separando estas mediante tabulador
+
+Existen equivalencias al comando cat para mostrar ficheros comprimidos. tendremos un comando distinto según el método de compresión:
+	gzip : zcat
+	bzip2 : bzcat
+	xz : xzcat
+
+Podemos obtener una marca digital de la informacion de un fichero. Será una cifra basada en su contenido. Se pueden aplicar diferentes algoritmos.
+	md5sum (md5 se considera obsoleto)
+	sha256sum (sha es mejor. Cuantos más bit, más fuerte)
+	sha512 
+
+COMANDOS PARA LA ADMINISTRACION DE ARCHIVOS
+mkdir: crear un directorio
+	-p: para crear un directorio dentro de otro que no existe
+rm: borrar un fichero
+	-r: para borrar directorios
+touch: crear un fichero
+mv: mover un fichero a otro directorio. También sirve para renombrar.
+cp: copiar ficheros. Necesita obligatoriamente como mínimo dos parámetros.
+	-r: para copiar directorios
+
+USO DE COMODINES
+Tengo muchos ficheros con nombre: tux_nombre, tux_apellido, tux_edad. Para copiar, mover, etc todos estos, se hace: cp tux*.
+Si quiero seleccionar todos los .gif, hago: ls -l *.gif
+ls -l *.*: solo muestra los ficheros que tienen .extensión.
+
+ls -l tux?
+La diferencia de * con ?, es que la ? es para un solo carácter, el * puede haber mas de un carácter.
+
+COMPRIMIR Y DESCOMPRIMIR FICHEROS
+tar: sirve para compactar varios ficheros y directorios en un solo archivo.
+Mediante opciones podemos comprimir el fichero resultando uutilizando distintos métodos de compresión
+sintaxis: tar [opciones] destino.tar datos
+	-c: compacta
+	-x: expande
+	-f: escribe o lee un fichero
+	-z: comprime/descomprime gzip
+	-j: comprime/descomprime bzip2
+	-P: utiliza rutas absolutas
+	-p: preserva los permisos de los ficheros originales
+	-r: añade elementos a un fichero compactado
+	-t: muestra la información que contiene el fichero tar
+	-czf: crear fichero. La z es para utilizar un método de comprimir.
+	-xzf: extraer fichero
+
+cpio: Tiene una función parecida al comando tar. Copia ficheros desde un solo archivo. Utiliza la entrada y salida estándar para el origen y destino de datos.
+	-o crea un archivo con el contenido que indiquemos
+	-i extrae el contenido de un fichero
+	-p copia una estructura de directorios a otro lugar
+ejemplo: find /etc | copio -o > copia_etc.cpio
+
+dd: copia información a bajo nivel
+	-if=origen
+	-of=destino
+	-bs: tamaño del bloque a copiar
+	-count: cantidad de bloques a copiar
+
+file: muestra el tipo de datos que contiene un fichero
+
+COPIAS DE SEGURIDAD
+totales: se copian todos los datos
+diferenciales: se copian solo los que se hayan modificado desde una fecha indicada.
+incrementales: se copian solo los ficheros que se han modificado desde la ultima copia. 
+
+COMANDOS PARA COMPRIMIR / DESCOMPRIMIR FICHEROS
+gzip: 
+bzip:
+xz:
+Si indicamos uno o varios ficheros, los comprirán. Para conservar el original indicamos la opción -k. Para descomprimir podemos usar la opción -d o usar un comando que añade 'un' al nombre original (gunzip, bunzip, unxz)
+Ejemplo: gzip fichero.txt -- gunzip fichero.txt
+
+RECIRECCIONES
+Usando un solo > si el fichero existe, lo sobreescribe
+Usando dos >> si existe añade el texto al final
+los mensajes de error se pueden redirigir de forma independiente usando 2> o 2>>
+para redirigir todos los mensajes se usa &> o &>>
+
+TUBERIAS
+Ademas de enviar texto a un dispositivo, dipsonemos de otra opción: enviarlo a otro comando. Esto se realiza con el carácter |
+ejemplo: echo "hola mundo" | wc
+También se puede redirigir la entrada de texto, para ello usamos el carácter <, que enviará la información que lee de un fichero al comando.
+si queremos desechar alguna salida, podemos usar el dispositvi /dev/null. enviar texto hará que no apareza ni se guarde en ningún sitio
+	
+COMANDO tee
+recoge la salida estándar y duplica la salida de la ifnormacion ya que la guarda en un fichero y también por salida estándar. si el fichero no existe, se crea, y si existe, se sobreescribe.
+
+COMANDO xargs
+permite ejecutar cualquier comando usando como parámetros la información que recoge una tubería.
+	-n: establece cantidad de parámetros que se cogerán de la tubería.
+	-I: permite definir donde se van a poner los parámetros
+	-d: establece el delimitador para dividir la cadena de entrada en parámetros para la orden.
+	-t: muestra la orden antes de ejecutarla
+	-p: pregunta antes de ejecutar cada orden
+ejemplo: echo pera manzana uva | xargs touch --> se transforma en: touch pera manzana uva
+
+PROCESOS mostrar)
+ps: muestra info sobre procesos en ejecución
+pstree: muestra los procesos en una jerarquía
+top: información sobre procesos en tiempo real
+htop: parecido a top pero mas moderno
+free: info sobre memoria usada (ram)
+uptime:
+pgrep: muestra procesos con un comando: psgrep -l "^a" // psgrep -l -u root
+
+PROCESOS (modificar)
+kill: matar proceso
+	-9 (KILL)  proceso
+	-15 (TERM) pide al proceso que termine de forma controlada
+	-19 y 20 (STOP) para el proceso pero no lo cierra
+	-18 (COUNT) continua proceso parada 
+killall: igual que kill pero en vez de usar pid, lo hace basándose en el nombre del proceso
+pkill: igual que kill pero puedo usar el nombre u otro criterio
+
+PROCESOS EN SEGUNDO PLANO
+ejemplo: clamscan /home/ > /var/log/clamav.log &
+Jobs: muestra los procesos en segundo plano. 
+bg:envia proceso al segunod plano 
+fg: envia proceso al primer plano
+nohup
+
+AMPLIANDO FUNCIONALIDAD DEL TERMINAL
+watch: repite la ejecución de un comando cada cierto tiempo. por defecto, refresca el resultado cada 2 segundos. 
+screen: amplia las posibilidades de uso del terminal.
+En el propio terminal:
+ 	Para enviarle una orden a screen pulsamos CONTROL + a y después la tecla de la acción que queramos realizar. Las principales son:
+		c:  Crea una nueva ventana 
+		": Lista todas las ventanas  
+		Número: cambia a la ventana del número que pulsemos 
+		S: Divide la región actual horizontalmente 
+		|: Divide la región actual verticalmente 
+		tab: Cambia entre regiones 
+		X: Cierra la región actua
+Quiero salir de screen y guardar la sesión actual: ctrl + a y despues d
+Para recuperar sesion: screen -r
+identificar las diferentes sesiones: screen -ls
+poner nombre a la sesion, estando dentro: ctrl + a y luego : ,despues ponemos sessioname nombre_sesion
+
+tmux:
+	%: divide región verticalmente
+	": divide región horizontalmente
+	(cursores)
+	d: sale y guarda sesión
+	$: renombre una sesión
+Fuera de tmux podemos ver y recuperar las sesiones guardadas:
+
+PRIORIDAD DE PROCESOS
+nice: permite lanzar un proceso con una prioridad determinada
+	nice -n prioridad comando
+renice: modifica la prioridad de un proceso existente
+	renice -n prioridad PID
+
+grep: muestra solo las líneas que cumplen un patron
+	-v: muestra las que no coinciden
+	-I:solo indica el nombre del fichero donde ha encontrado alguna coincidencia
+	-w: el patron tiene que ser una palabra independiente
+	-n: indica el numero de linea
+	-i: no distingue entre mayuscula y minúscula
+	-c: muestra la cantidad de líneas que cumplen la condición
+	-r: buscar en los ficheros de forma recursiva
+
+sed: 
+sintaxis: sed -n -e'script' -f archivo archivo1 archivo2
+	-n: indica que se suprima la salida estándar
+	-e: indica que se ejecute el script que viene a continuación.
+	-f: indica que las órdenes se tomarán de un archivo.
+	-r: se utilizan expresiones regulares Extendidas.
+
+EXPRESIONES REGULARES
+Caracteres especiales:
+	^: inicio de linea
+	$: fin de linea
+	.: cualquier carácter.
+	[]: se usan para indicar que en una posición determinada pueden aparecer un conjunto determinado de caracteres. ejemplo: c[aei]s[ao] = casa/caso/cesa/…
+Exclusion y rangos:
+	[^]: exclusion. se usa para indicar que en un posicion puede enconrarse cualquier caracter excepto los que se encuentra en corchetes: [^aei]
+	[-]: rangos. se usa para indicar todos los valores intermedios entre un inicio y un final. pueden ser numeros o letras. c[a-d]s[0-5]
+Alternativa:
+	-se puede usar el operador or (|) para dar por buena cualquiera de las dos expresiones regulares. Ejempo: grep -E '^a.*t$|^e.*x$'
+Agrupacion:
+	-se peude usar parentesis para agrupar expresiones regulares o especificar qué debe afectar un determindo caracter especial. Ejemplo: grep -E '(c[aeio]){2}' /usr/..
+Abreviaturas:
+	\w: cualquier caracter alfanumrico y el guion bajo(_)
+	\W: lo contrario de \w, signos de puntuacion, espacios, etc.
+Limites de palabra:
+	no representan caracteres
+	\<: inicio de palabra
+	\>: fin de palabra
+	\b: limite de palabra (inicio o fin)
+	\B: lo contrario a \b
+Repeticiones
+	X*: se puede repetir 0 o más veces
+	X?: concuerda con 0 o un aparicion
+	X+: una o más repeticiones
+	X{n}: n repeticiones de X
+	X{n,}: n o más repeticiones de X	
+	X{,n}: 0 o a lo sumo n repeticiones de X
+	x{n,m}: a menor n repeticiones de X o como mucho m repeticiones
+Referencias: podemos usar \n siendo n un numero entre 1 y 9 para hacer referencia a una agrupación dentro de la propia expresión regular.
+
+EDITORES DE TEXTO
+vi: primer editor de texto para la consola Linux.
+vim: vi mejorado
+Tiene tres modos de funcionamiento:
+	Modo comando: 
+		-Con los cursores o las teclas hjkl nos desplazamos en texto
+		-dd borra una linea, yy copia, p pega
+		-o añade nueva linea, u deshace la ultima accion
+		-/palabra realiza la busqueda hacia abajo, ?palabra busca haci arriba
+		-i inserta texto antes del cursor, a depsues del cursor
+		-ZZ guarda el documento y sale
+		-v seleccion visual de texto
+	Modo insertar:
+		
+	Modo ex: para acceder pulsamos los dos puntos  a continuación ponemo la accion a realizar.
+		-q salir, w escribir el fichero, se pueden combinar como :wq
+		-se puede usar ! para forzar accion, como salir sin guardar :q!
+
+
+CREAR PARTICIONES Y SISTEMAS DE ARCHIVOS
+fdisk -l: lista los disos dispobiles
+fdisk -m: muestra el menú de ayuda
+fdisk -p: mostrar las configuración actual de las particiones
+fdisk /dev/sdb: entro al disco duro sdb
+gkisk: crea entrada gpt
+parted: 
+
+
+SISTEMAS DE FICHEROS
+fat32 - vfat: 
+ntfs
+ext4
+xfs
+btrfs
+swap
+Para crear sistemas de ficheros: mkfs.ext4 // mkfs.ntfs
+
+VERIFICAR SISTEMAS DE FICHEROS
+fsck: verifica la integridad del sistema de ficheros.
+	-e2fsck
+	-dosfsck
+	-reiserfsck
+Opciones fsck: 
+	-A: verifica todos los sitemas de ficheros marcados en el /etc/fstab
+	-C: indica el progreso de la verificación
+	-V: muestra la salida detallada
+	-N: indica las acciones que realizará el comando, pero no hace ningún cambio.
+	-f: fuerza la verificación
+	-p: repara automáticamente sin preguntar
+
+dumpe2fs: muestra infomracion técnica sobre el sitema de ficheros que le pasemos como parámetro. recomendable usar la ocpion -h para mostrar unicamnente la información mas importante
+tune2fs: modifica opciones de sistema de ficheros. opciones:
+	-c: numero máximo de montajes tras los que se hará la verificación.
+	-i: periodo máximo entre comprobaciones. tune2fs -i 1w /dev/sdb1
+	-m: porcentaje de espacio reservado para el root
+	-L: establece etiqueta del volumen
+
+COMANDO PARA EL SISTEMA DE FICHEROS XFS
+xfs_repair
+xfs_db
+xfs_fsr
+
+VARIOS
+df: comando que da información sobre las particiones del sistema: tamaño total, usado y libre.
+du: muestra espaco de disco ocupado por un fichero o por un directorio.
+
+MONTAJE DE DISPOSITIVOS
+en Linux para acceder a un dispositivo o partición tenemos que asociar un directorio vacio con el sistema de ficheros deseado.
+Este proceso se llama "montar" una partición. se puede hacer de forma automática o manual.
+	mount: monta dispositivos. sitaxis: mount -t <fstype> <device> <dir>
+fstype: tipo de sistema de ficheros que se va a montar
+devie: hace referencia a paritcion física.
+dir: directorio donde se incorpora el sistema de ficheros
+
+lsblk: muestra todos los dispositivos de bloques detectados en el sistema.
+	-f: ofrece información sobre los sistemas de ficheros
+umount: desmonta un dispositivo.
+MODOS DE INDICAR LA PARTICION
+fichero en /dev/
+uuid
+etiqueta (opción -L con mount)
+
+fstab: en este fichero podemos configurar lso parámetros para que los dispositivos se monten automáticamente con unas opciones definidas.
+
+USUARIOS Y GRUPOS
+whoami
+groups
+newgrp: cambiar de grupo
+su nombre: creo el usuario nombre
+chgrp: cambia de grupo de un elemento (fichero o directorio)
+chown: cambia el usuario y el grupo de uno o más elementos. La opción -R hace que sea recursivo. chown usuario:grupo elemento
+
+PERMISOS DE FICHEROS Y DIRECTORIOS
+rwx: lectura/escritura/ejecutar
+
+CAMBIAR PERMISOS
+chmod +r archivo.txt --> le estoy dando permisos de lectura
+chmod -w archivo.txt --> le estoy quitando permisos de escritura
+
+  u  g  o	(u=usuarios/g=grupos/o=otros)
+-rwxrwxrwx (- indica que es un fichero)
+drwxrwxrwx (d indica que es un directorio)
+
+chmod u-r,g+x archivo.txt --> le estoy quitando permisos de lectura solo a los usuarios y dando permisos de ejecución solo a grupos
+
+chmod u=rw --> estoy dando permisos de lectura y escritura solo a los usuarios
+
+PERMISOS USANDO NUMEROS
+Para usar números consideramos cada posición de los permisos como un bit que pondremos a 1 para concederlo o a 0 para denegarlo. Los agrupamos en conjunto de 3 para representar los de usuario, grupo u otros y los pasamos de binario a decimal.
+R W X R W X R W X
+1 1 1 1 1 1 1 1 1
+Ejemplo: si quiero poner permisos al usuario de lectura y escritura, al grupo solo lectura y al resto nada, seria: rw- r-- --- en binario 110 100 000 y en decimal 6 4 0. El comando seria: chmod 640 fichero
+110 == 4 2 1 --> 4+2=6
+101 == 4 2 1 --> 4+1=5
+
+umask: modifica permisos por defecto para los nuevos ficheros y directorios. El sistema asigna los permisos 666 para ficheros y 777 para directorios, pero "le quita" los bit de la mascara definida con umask. Si no la personalizams, suele ser 022. De esta forma, los nuevos ficheros tendrán permisos 644 y los directorios 775
+
+PERMISOS ESPECIALES
+setUid
+setGid
+sticky Bit
+
+CREAR Y CAMBIAR ENLACES DUROS Y SIMBOLICOS
+ln: crea un enlace duro
+	-s: crea un enlace simbólico (blando) para directorios
+
+ENCONTRAR ARCHIVOS Y COLOCARLOS
+find: busca de forma recursiva en un directorio todos los ficheros que cumplan ciertas condiciones.
+	-name: diferencia entre mayúsculas y minúsculas
+	-iname: no diferencia
+	-type d: direcotorios
+	-type f: ficheros
+	-size +/- tamaño 
+	-perm <modo>
+	-user
+	-group
+Opciones:
+	-mmin[+/-]n: los datos del fichero fueron modificados por ultima vez hace n minutos.
+	-mtime[+/-]n: los datos del fichero fueron modificados por ultima vez hace n*24h 
+	-mazdepth <niveles>: desciende por niveles
+

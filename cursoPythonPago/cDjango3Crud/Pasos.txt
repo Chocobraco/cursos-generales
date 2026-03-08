@@ -1,0 +1,94 @@
+**Estructura de carpetas: **
+crud_clientes/          ← **Carpeta raíz del proyecto** (contiene manage.py)
+│
+├── clientes/           ← Tu aplicación
+│   ├──                 <- carpeta creada con: python manage.py startapp clientes
+│   └── ...
+│
+├── crud_clientes/      ← **Paquete del proyecto** (configuración global)
+│   ├──                 <- carpeta creada con: django-admin startproject crud_clientes
+│   └── ...
+│
+└── manage.py           ← Herramienta de administración
+
+A. Creo carpetas:
+    1. Creo la carpeta donde se va a alojar todo, por ejemplo: crud_clientes
+        -Esta carpeta será el directorio raíz del proyecto django.
+    2. Accedo a la carpeta, para ello, en la terminal, hago un:
+        -cd crud
+    3. Ahora creo la maquina virtual:
+        -python -m venv crud_virtual
+        -En esta carpeta es donde se instalan todas las dependencias del proyecto.
+    4. Para activar, he de hacer:
+        -cd crud_virtual
+        -cd scripts
+        -activate
+    5. Instalo django en la carpeta principal, para ello:
+        -cd ..
+        -cd ..
+        -pip install django
+    6. Creo el proyecto/la carpeta del proyecto que contiene la 
+    configuración global del proyecto.
+        -django-admin startproject crud_clientes
+            -"Esta app contiene la configuración global" 
+    7. Una vez creado el proyecto, ahora creo apps en la carpeta del
+    proyecto donde se encuentre el archivo: manage.py:
+        -Primero entro a la carpeta del proyecto:
+            -cd crud_clientes
+        -Ahora creo las apps que contienen la logica específica
+            -python manage.py startapp clientes
+            -python manage.py startapp provedores
+B. Dar de alta apps
+    1. En cDjango3Crud > crud_clientes > crud_clientes > settings.py:
+        -INSTALLED_APPS = ['clientes',]
+        -import os
+    2. En la parte de abajo de settings.py:
+        #imagenes y path
+        MEDIA_ROOT=os.path.join(BASE_DIR, '')
+        MEDIA_URL='/imagenes/'
+    3. Modifico la parte de database:
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.mysql',
+                'NAME': 'crud_poo_python',
+                'USER': 'javier',
+                'PASSWORD': 'javier',
+                'HOST': 'localhost',
+                'PORT': '3306'
+            }
+        }
+C. Me dirino al archivo __Init__.py y copio las siguientes lineas:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+
+D. Instalo paquetes mysql, para ello voy a la carpeta:
+    -cDjango3Crud > crud_clientes
+    -Desde la terminal:
+        -pip install PyMysql
+        -pip install pillow
+        -pip install mysqlclient
+
+E. Creo las url especificas de cada cliente, para ello dentro de la carpeta,
+creo el archivo urls.py
+
+F. En la carpeta general de urls, modifico
+
+....
+
+-Crear enlace lista en navBar:
+    1.En la carpeta Templates, creo la subcarpeta listado 
+        (modifico)
+    2.Ahora me dirijo hacia clientes/views.py y creo la funcion lista
+    3.Voy a clientes/urls.py y creo la nueva url
+
+-El siguiente paso será crear el modelo de la bbdd, para ello creo:
+    clientes/models.py
+
+-Tengo que hacer migraciones de la bbdd al sistema, para ello:
+    -desde la terminal:
+        -cd cDjango3Crud\crud_clientes
+        -python manage.py migrate
+        -python manage.py makemigrations
+    -desde la url del navegador, sin pongo ../admin, me pedira un user y pass.
+        -Creo usuario desde la terminal, para ello:
+            -python manage.py createsuperuser

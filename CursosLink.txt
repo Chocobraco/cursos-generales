@@ -1,0 +1,28 @@
+CURSO JAVASCRIPT
+https://www.aprendejavascript.dev/
+https://www.youtube.com/watch?v=Eh-s-n_6zNQ
+
+CURSO PYTHON
+https://github.com/mouredev/Hello-Python
+-https://www.netacad.com/es/courses/python-essentials-1?courseLang=es-XL
+-https://www.netacad.com/es/courses/python-essentials-2?courseLang=es-XL
+
+CURSO GIT + GITHUB
+https://www.youtube.com/playlist?list=PLCKuOXG0bPi1XDpLnry3uqStf5g8F2O-u
+
+PRACTICAR LOGICA PROGRAMACION
+https://x.com/midudev/status/1848345956229525812
+	paginas:
+	-adventjs.dev
+	-leetcode.com
+	-codewars.com
+	-exercism.org
+	-coderbyte.com
+	-codesignal.com
+	-hackerrank.com
+
+CSS
+https://www.fffuel.co/css-selectors
+
+HTML
+https://www.youtube.com/watch?v=mJgBOIoGihA
